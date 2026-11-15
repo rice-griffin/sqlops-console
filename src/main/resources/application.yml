@@ -1,0 +1,43 @@
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 100
+
+spring:
+  application:
+    name: sqlops-console
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${SQLOPS_DB_HOST:127.0.0.1}:${SQLOPS_DB_PORT:3306}/${SQLOPS_DB_NAME:sqlops}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&connectTimeout=3000
+    username: ${SQLOPS_DB_USER:sqlops}
+    password: ${SQLOPS_DB_PASSWORD:sqlops123}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 3000
+      validation-timeout: 2000
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    default-statement-timeout: 10
+  type-aliases-package: cn.ricegriffin.sqlops.workflow
+
+sqlops:
+  audit:
+    large-table-threshold: 1000000
+    affected-rows-threshold: 5000
+    select-limit-threshold: 100000
+  metrics:
+    sample-interval-ms: 10000
+    window-size: 360
+  alert:
+    connections-threshold: 180
+    qps-threshold: 5000
+    slow-query-threshold: 50
+  observability:
+    slow-log-path: /var/log/mysql/slow.log
+
+logging:
+  level:
+    cn.ricegriffin.sqlops: INFO
